@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="窦春阳 (Chunyang Dou) — 安徽大学数学科学学院博士研究生，研究方向为图与组合、极值图论。Ph.D. Candidate in Mathematics at Anhui University, specializing in Extremal Graph Theory." />
+  <title>窦春阳 | Chunyang Dou — Academic Homepage</title>
+  <link rel="icon" type="image/jpeg" href="assets/avatar.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme before first paint to prevent flash
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Subtle mathematical graph-theory background accent (wheel/cycle graph motif) -->
+  <div class="bg-motif" aria-hidden="true">
+    <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer cycle C_8 -->
+      <polygon points="300,60 470,130 540,300 470,470 300,540 130,470 60,300 130,130" stroke="currentColor" stroke-width="1.2" />
+      <!-- Inner cycle / chords -->
+      <polygon points="300,150 420,210 420,390 300,450 180,390 180,210" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+      <!-- Spokes from center -->
+      <line x1="300" y1="300" x2="300" y2="60" stroke="currentColor" stroke-width="0.9" />
+      <line x1="300" y1="300" x2="470" y2="130" stroke="currentColor" stroke-width="0.9" />
+      <line x1="300" y1="300" x2="540" y2="300" stroke="currentColor" stroke-width="0.9" />
+      <line x1="300" y1="300" x2="470" y2="470" stroke="currentColor" stroke-width="0.9" />
+      <line x1="300" y1="300" x2="300" y2="540" stroke="currentColor" stroke-width="0.9" />
+      <line x1="300" y1="300" x2="130" y2="470" stroke="currentColor" stroke-width="0.9" />
+      <line x1="300" y1="300" x2="60" y2="300" stroke="currentColor" stroke-width="0.9" />
+      <line x1="300" y1="300" x2="130" y2="130" stroke="currentColor" stroke-width="0.9" />
+      <!-- Vertices -->
+      <circle cx="300" cy="300" r="5" fill="currentColor" />
+      <circle cx="300" cy="60" r="4" fill="currentColor" />
+      <circle cx="470" cy="130" r="4" fill="currentColor" />
+      <circle cx="540" cy="300" r="4" fill="currentColor" />
+      <circle cx="470" cy="470" r="4" fill="currentColor" />
+      <circle cx="300" cy="540" r="4" fill="currentColor" />
+      <circle cx="130" cy="470" r="4" fill="currentColor" />
+      <circle cx="60" cy="300" r="4" fill="currentColor" />
+      <circle cx="130" cy="130" r="4" fill="currentColor" />
+    </svg>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name" data-i18n="brandName">窦春阳</span>
+        <span class="brand-sub" data-i18n="brandSub">Chunyang Dou</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#about" data-i18n="navAbout">简介</a>
+        <a href="#research" data-i18n="navResearch">研究方向</a>
+        <a href="#publications" data-i18n="navPublications">学术论文</a>
+        <a href="#conferences" data-i18n="navConferences">学术会议</a>
+        <a href="#education" data-i18n="navEducation">教育经历</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">
+          <span class="lang-option" data-lang="zh">中</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-option" data-lang="en">EN</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle Dark Mode" title="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero / About Section -->
+    <section id="about" class="hero section">
+      <div class="hero-grid">
+        <div class="avatar-column">
+          <!--
+            替换个人头像说明：
+            只需将你的照片命名为 avatar.jpg 放入 assets/ 目录即可自动显示（无需修改此 HTML）。
+            若尚未放入照片，页面将自动显示默认学术占位图 assets/avatar-placeholder.svg。
+          -->
+          <div class="avatar-frame">
+            <img
+              src="assets/avatar.jpg"
+              alt="Chunyang Dou"
+              class="avatar-img"
+              onerror="this.onerror=null; this.src='assets/avatar-placeholder.svg'; this.classList.add('is-placeholder');"
+            />
+          </div>
+          <div class="avatar-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="location">中国 · 安徽合肥</span>
+          </div>
+        </div>
+
+        <div class="bio-column">
+          <p class="eyebrow" data-i18n="eyebrow">数学 · 图论与组合</p>
+          <h1 class="hero-name">
+            <span data-i18n="fullName">窦春阳</span>
+            <span class="hero-name-alt" data-i18n="altName">Chunyang Dou</span>
+          </h1>
+          <p class="hero-role" data-i18n="role">
+            理学博士研究生（硕博连读） · 安徽大学数学科学学院
+          </p>
+          <p class="hero-advisor" data-i18n="advisor">
+            导师：彭兴 教授
+          </p>
+
+          <p class="hero-bio" data-i18n="bio">
+            我目前是安徽大学数学科学学院的硕博连读博士研究生，师从彭兴教授。我的研究兴趣集中在<strong>图论与组合数学</strong>，尤其是<strong>极值图论中与圈相关的极值问题</strong>，涵盖 Turán 问题、广义 Turán 问题（如三角形计数）、谱 Turán 问题以及 Ramsey 数等方向。
+          </p>
+
+          <div class="contact-links">
+            <a href="mailto:cydou7@163.com" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>cydou7@163.com</span>
+            </a>
+
+            <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-email="cydou7@163.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-i18n="copyEmail">复制邮箱</span>
+            </button>
+
+            <a href="https://arxiv.org/search/?query=Chunyang+Dou&searchtype=author" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              </svg>
+              <span>arXiv</span>
+            </a>
+
+            <a href="https://www.researchgate.net/profile/Chunyang-Dou" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+                <path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"></path>
+              </svg>
+              <span>ResearchGate</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Academic Snapshot -->
+      <div class="metrics-bar">
+        <div class="metric-item">
+          <span class="metric-value">2</span>
+          <span class="metric-label" data-i18n="metricPublished">已发表论文</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">4</span>
+          <span class="metric-label" data-i18n="metricPreprints">评审中预印本</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">4</span>
+          <span class="metric-label" data-i18n="metricConferences">参与学术会议</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Interests Section -->
+    <section id="research" class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="researchTitle">研究方向</h2>
+        <span class="section-subtitle" data-i18n="researchSubtitle">Graph Theory &amp; Combinatorics</span>
+      </div>
+
+      <div class="research-grid">
+        <article class="research-card">
+          <div class="research-index">01</div>
+          <h3 data-i18n="res1Title">圈相关极值图论问题</h3>
+          <p data-i18n="res1Desc">研究含限定团数与周长、禁止特定圈结构及其扩展图时的最大边数与 Turán 数问题。</p>
+        </article>
+
+        <article class="research-card">
+          <div class="research-index">02</div>
+          <h3 data-i18n="res2Title">广义 Turán 与三角形计数</h3>
+          <p data-i18n="res2Desc">研究在禁止轮图（wheels）或路悬挂图（suspensions of paths）等子图条件下图中三角形的最大个数。</p>
+        </article>
+
+        <article class="research-card">
+          <div class="research-index">03</div>
+          <h3 data-i18n="res3Title">谱极值图论与 Ramsey 理论</h3>
+          <p data-i18n="res3Desc">探索平衡树悬挂图的谱 Turán 问题，以及 4-圈与书图（book graph）之间的 Ramsey 数。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="section">
+      <div class="section-header section-header-row">
+        <div>
+          <h2 class="section-title" data-i18n="pubTitle">学术论文</h2>
+          <p class="authorship-note" data-i18n="authorshipNote">
+            注：按数学领域惯例，论文作者署名均按姓名字母顺序排列。
+          </p>
+        </div>
+
+        <div class="filter-group" role="tablist" aria-label="Filter publications">
+          <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filterAll">全部 (6)</button>
+          <button type="button" class="filter-btn" data-filter="published" data-i18n="filterPublished">已发表 (2)</button>
+          <button type="button" class="filter-btn" data-filter="preprint" data-i18n="filterPreprint">预印本 / 评审中 (4)</button>
+        </div>
+      </div>
+
+      <!-- Published Group -->
+      <div class="pub-group" data-group="published">
+        <h3 class="pub-group-title" data-i18n="pubGroupPublished">已发表论文</h3>
+        <ol class="pub-list">
+          <li class="pub-item" data-category="published">
+            <div class="pub-badge pub-badge-journal">Journal · 2026</div>
+            <div class="pub-body">
+              <h4 class="pub-title">
+                <a href="https://doi.org/10.1016/j.dam.2026.02.051" target="_blank" rel="noopener noreferrer" class="pub-title-link">
+                  Turán numbers of cycles plus a general graph
+                </a>
+              </h4>
+              <p class="pub-authors">
+                <strong>Chunyang Dou</strong>, Fu-Tao Hu, Xing Peng
+              </p>
+              <p class="pub-venue">
+                <em>Discrete Applied Mathematics</em>, 388 (2026), 11–19.
+              </p>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1016/j.dam.2026.02.051" target="_blank" rel="noopener noreferrer" class="chip-btn chip-link">
+                  <span>DOI: 10.1016/j.dam.2026.02.051</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-category="published">
+            <div class="pub-badge pub-badge-journal">Journal · 2025</div>
+            <div class="pub-body">
+              <h4 class="pub-title">
+                <a href="https://doi.org/10.1016/j.aam.2025.102936" target="_blank" rel="noopener noreferrer" class="pub-title-link">
+                  The number of edges in graphs with bounded clique number and circumference
+                </a>
+              </h4>
+              <p class="pub-authors">
+                <strong>Chunyang Dou</strong>, Bo Ning, Xing Peng
+              </p>
+              <p class="pub-venue">
+                <em>Advances in Applied Mathematics</em>, 171 (2025), No. 102936, 29pp.
+              </p>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1016/j.aam.2025.102936" target="_blank" rel="noopener noreferrer" class="chip-btn chip-link">
+                  <span>DOI: 10.1016/j.aam.2025.102936</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Preprints Group -->
+      <div class="pub-group" data-group="preprint">
+        <h3 class="pub-group-title" data-i18n="pubGroupPreprint">已完成及评审中论文（Preprints）</h3>
+        <ol class="pub-list">
+          <li class="pub-item" data-category="preprint">
+            <div class="pub-badge pub-badge-arxiv">arXiv · 2026</div>
+            <div class="pub-body">
+              <h4 class="pub-title">
+                <a href="https://arxiv.org/abs/2610.17839" target="_blank" rel="noopener noreferrer" class="pub-title-link">
+                  Counting triangles in graphs without suspensions of paths
+                </a>
+              </h4>
+              <p class="pub-authors">
+                <strong>Chunyang Dou</strong>, Xing Peng
+              </p>
+              <p class="pub-venue">
+                Preprint, <code>arXiv:2610.17839</code>.
+              </p>
+              <div class="pub-actions">
+                <a href="https://arxiv.org/abs/2610.17839" target="_blank" rel="noopener noreferrer" class="chip-btn chip-link">
+                  <span>arXiv</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-category="preprint">
+            <div class="pub-badge pub-badge-arxiv">arXiv · 2026</div>
+            <div class="pub-body">
+              <h4 class="pub-title">
+                <a href="https://arxiv.org/abs/2607.24464" target="_blank" rel="noopener noreferrer" class="pub-title-link">
+                  Spectral Turán problems for suspensions of balanced trees
+                </a>
+              </h4>
+              <p class="pub-authors">
+                Yaoxiang Di, <strong>Chunyang Dou</strong>
+              </p>
+              <p class="pub-venue">
+                Preprint, <code>arXiv:2607.24464</code>.
+              </p>
+              <div class="pub-actions">
+                <a href="https://arxiv.org/abs/2607.24464" target="_blank" rel="noopener noreferrer" class="chip-btn chip-link">
+                  <span>arXiv</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-category="preprint">
+            <div class="pub-badge pub-badge-arxiv">arXiv · 2026</div>
+            <div class="pub-body">
+              <h4 class="pub-title">
+                <a href="https://arxiv.org/abs/2606.19717" target="_blank" rel="noopener noreferrer" class="pub-title-link">
+                  Counting triangles in graphs with no wheels of order at least five
+                </a>
+              </h4>
+              <p class="pub-authors">
+                <strong>Chunyang Dou</strong>, Bo Ning, Xing Peng
+              </p>
+              <p class="pub-venue">
+                Preprint, <code>arXiv:2606.19717</code>.
+              </p>
+              <div class="pub-actions">
+                <a href="https://arxiv.org/abs/2606.19717" target="_blank" rel="noopener noreferrer" class="chip-btn chip-link">
+                  <span>arXiv</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item" data-category="preprint">
+            <div class="pub-badge pub-badge-arxiv">arXiv · 2025</div>
+            <div class="pub-body">
+              <h4 class="pub-title">
+                <a href="https://arxiv.org/abs/2506.10477" target="_blank" rel="noopener noreferrer" class="pub-title-link">
+                  The Ramsey number of the 4-cycle versus a book graph
+                </a>
+              </h4>
+              <p class="pub-authors">
+                <strong>Chunyang Dou</strong>, Tianyu Li, Qizhong Lin, Xing Peng
+              </p>
+              <p class="pub-venue">
+                Preprint, <code>arXiv:2506.10477</code>.
+              </p>
+              <div class="pub-actions">
+                <a href="https://arxiv.org/abs/2506.10477" target="_blank" rel="noopener noreferrer" class="chip-btn chip-link">
+                  <span>arXiv</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Conferences Section -->
+    <section id="conferences" class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="confTitle">学术会议</h2>
+      </div>
+
+      <ul class="timeline-list">
+        <li class="timeline-item">
+          <div class="timeline-date">2026.07</div>
+          <div class="timeline-content">
+            <div class="timeline-heading">
+              <span data-i18n="conf1Name">第十二届全国组合数学与图论大会</span>
+            </div>
+            <p class="timeline-meta" data-i18n="conf1Loc">中国 · 山东淄博</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-date">2025.08</div>
+          <div class="timeline-content">
+            <div class="timeline-heading">
+              <span data-i18n="conf2Name">第十三届海峡两岸图论与组合数学会议</span>
+            </div>
+            <p class="timeline-meta" data-i18n="conf2Loc">中国 · 浙江杭州</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-date">2025.07</div>
+          <div class="timeline-content">
+            <div class="timeline-heading">
+              <span data-i18n="conf3Name">中国运筹学会图论组合分会 2025 学术年会</span>
+            </div>
+            <p class="timeline-meta" data-i18n="conf3Loc">中国 · 山东烟台</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-date">2024.11</div>
+          <div class="timeline-content">
+            <div class="timeline-heading">
+              <span data-i18n="conf4Name">中国工业与应用数学学会图论组合及应用专委会 2024 学术年会</span>
+            </div>
+            <p class="timeline-meta" data-i18n="conf4Loc">中国 · 广东广州</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="eduTitle">教育经历</h2>
+      </div>
+
+      <ul class="timeline-list">
+        <li class="timeline-item">
+          <div class="timeline-date" data-i18n="edu1Date">2022.09 – 至今</div>
+          <div class="timeline-content">
+            <div class="timeline-heading" data-i18n="edu1School">安徽大学 · 数学科学学院</div>
+            <p class="timeline-meta" data-i18n="edu1Degree">理学博士（硕博连读），数学专业 · 导师：彭兴教授</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-date">2017.09 – 2021.07</div>
+          <div class="timeline-content">
+            <div class="timeline-heading" data-i18n="edu2School">陕西师范大学</div>
+            <p class="timeline-meta" data-i18n="edu2Degree">学士</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        © 2026 <span data-i18n="footerName">窦春阳 (Chunyang Dou)</span> ·
+        <a href="mailto:cydou7@163.com">cydou7@163.com</a>
+      </p>
+      <p class="footer-note" data-i18n="footerNote">托管于 GitHub Pages · 最后更新：2026 年 11 月</p>
+    </div>
+  </footer>
+
+  <!-- Toast notification for copy feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
