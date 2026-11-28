@@ -258,23 +258,72 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Active navigation scroll spy
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.main-nav a');
+  // Active navigation scroll spy & click highlight
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  const navLinks = Array.from(document.querySelectorAll('.main-nav a'));
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
-          });
-        }
-      });
+  function setActiveNav(id) {
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+    });
+  }
+
+  let isClickScrolling = false;
+  let clickLockTimer = null;
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('#')) {
+        setActiveNav(href.slice(1));
+        isClickScrolling = true;
+        clearTimeout(clickLockTimer);
+        clickLockTimer = setTimeout(() => {
+          isClickScrolling = false;
+        }, 700);
+      }
+    });
+  });
+
+  function updateActiveNav() {
+    if (isClickScrolling || sections.length === 0) return;
+
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (atBottom) {
+      setActiveNav(sections[sections.length - 1].id);
+      return;
+    }
+
+    let currentId = sections[0].id;
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= 140) {
+        currentId = sec.id;
+      }
+    }
+    setActiveNav(currentId);
+  }
+
+  let scrollTicking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          updateActiveNav();
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
     },
-    { rootMargin: '-25% 0px -65% 0px' }
+    { passive: true }
   );
 
-  sections.forEach((sec) => observer.observe(sec));
+  // Initialize active nav item on page load
+  const initialHash = window.location.hash.replace('#', '');
+  if (initialHash && sections.some((s) => s.id === initialHash)) {
+    setActiveNav(initialHash);
+  } else {
+    updateActiveNav();
+  }
 });
