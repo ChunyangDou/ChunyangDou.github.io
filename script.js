@@ -61,7 +61,8 @@ const translations = {
     edu2Degree: '学士',
 
     footerName: '窦春阳 (Chunyang Dou)',
-    footerNote: '托管于 GitHub Pages · 最后更新：2026 年 11 月',
+    footerNote: '托管于 GitHub Pages · 最后更新：2026 年 12 月',
+    visitorLabel: '访客人数与来源地区统计',
 
     toastEmailCopied: '邮箱已复制到剪贴板',
     toastCopyFailed: '复制失败，请手动复制'
@@ -125,7 +126,8 @@ const translations = {
     edu2Degree: "Bachelor's Degree",
 
     footerName: 'Chunyang Dou (窦春阳)',
-    footerNote: 'Hosted on GitHub Pages · Last updated: November 2026',
+    footerNote: 'Hosted on GitHub Pages · Last updated: December 2026',
+    visitorLabel: 'Visitors by Region',
 
     toastEmailCopied: 'Email copied to clipboard',
     toastCopyFailed: 'Failed to copy, please copy manually'
